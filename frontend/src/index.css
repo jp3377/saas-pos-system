@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand palette */
+  --color-ink: #12131a;
+  --color-ink-soft: #1c1e29;
+  --color-paper: #fafaf9;
+  --color-paper-dim: #f2f1ee;
+  --color-accent: #5b5fef;
+  --color-accent-dim: #ecebfe;
+  --color-accent-strong: #4548c9;
+  --color-signal: #f5a623;
+  --color-signal-dim: #fef3e0;
+  --color-danger: #e5484d;
+  --color-danger-dim: #fde9e9;
+  --color-success: #1f9d55;
+  --color-success-dim: #e7f7ee;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: white;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d2cc transparent;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+}
+
+/* Dark mode — toggled by adding class="dark" on <html> */
+.dark {
+  --color-paper: #12131a;
+  --color-paper-dim: #1c1e29;
+  --color-ink: #f2f1ee;
+}
